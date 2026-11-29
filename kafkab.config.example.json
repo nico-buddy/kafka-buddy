@@ -1,0 +1,40 @@
+{
+  "defaultProfile": "dev",
+  "profiles": {
+    "dev": {
+      "brokers": ["localhost:9092"],
+      "clientId": "kafkab",
+      "ssl": false,
+      "timeout": 10000,
+      "defaultLimit": 20,
+      "permissions": {
+        "mode": "readonly"
+      }
+    },
+    "prod": {
+      "brokers": ["broker-1.example.com:9092", "broker-2.example.com:9092"],
+      "clientId": "kafkab",
+      "ssl": true,
+      "sasl": {
+        "mechanism": "scram-sha-512",
+        "usernameEnv": "KAFKAB_PROD_USERNAME",
+        "passwordEnv": "KAFKAB_PROD_PASSWORD"
+      },
+      "timeout": 10000,
+      "defaultLimit": 20,
+      "permissions": {
+        "mode": "readwrite",
+        "allow": ["read", "produce.send"],
+        "deny": ["messages.read"]
+      }
+    }
+  },
+  "output": {
+    "format": "auto",
+    "maxColWidth": 60
+  },
+  "audit": {
+    "enabled": true,
+    "path": "./logs/calls.jsonl"
+  }
+}

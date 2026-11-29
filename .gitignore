@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+kafkab.config.json
+kafkab.config.json.tmp-*
+logs/
+*.log
+.workbuddy/
+.workbuddy-ai/
+.codebuddy/
+.DS_Store
