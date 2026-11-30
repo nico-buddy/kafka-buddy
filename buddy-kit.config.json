@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "kafka-query",
+  "version_string": "0.1.0",
+  "description": "Kafka 检视 CLI（kafkab）与路由 playbook",
+  "cli": {
+    "bin": "kafkab",
+    "path": ".",
+    "bundle": "dist/kafkab"
+  },
+  "playbook": {
+    "skill": "kafka-query-playbook",
+    "base": "skills/base"
+  },
+  "targets": [
+    "workbuddy",
+    "claude-code",
+    "cursor",
+    "agent-plugin"
+  ]
+}

@@ -26,6 +26,30 @@ kafkab messages orders --profile dev --since -15m --grep ERROR
 
 `messages` 使用一个随机临时 consumer group，`autoCommit: false`，读完即断开，不动任何现有 group 的位点。代价是 broker 上会短暂出现一个 `kafkab-read-*` 空 group，之后由 broker 按 `offsets.retention` 清理。
 
+## 作为 Plugin 安装（AI agent 推荐）
+
+CLI `undefined` 随 plugin 包一起分发在插件根目录 `bin/`，插件启用后自动进入 PATH，无需 `npm link`。同时附带 `undefined` skill，让 agent 知道在什么场景用哪个命令。
+
+发布包由 GitHub Actions 构建（tag `v*` 或手动触发 CI），四种格式同时产出：
+
+| 目标 | Manifest 位置 |
+|---|---|
+| WorkBuddy / CodeBuddy | `.codebuddy-plugin/plugin.json` |
+| Claude Code | `.claude-plugin/plugin.json` |
+| Cursor | `.cursor-plugin/plugin.json` |
+| Agent Plugins 开放标准 | 根目录 `plugin.json` |
+
+CI 只上传构建产物 artifact（`buddy-plugin-packages`），不推送市场仓库。想随更新保留自己的场景，请用 buddy-kit 安装：
+
+```bash
+npm install -g github:nico-buddy/buddy-kit
+buddy-kit catalog add gh https://github.com/nico-buddy --scan
+buddy-kit install kafka-query@gh
+buddy-kit scenario path kafka-query   # 查看可写的场景目录
+```
+
+skill 的 `scenarios/` 目录归使用者所有：新建 `xxx.md` 并在 `INDEX.md` 登记触发条件即可，无需改 `SKILL.md`，安装/更新也不会覆盖它。发布包只带空模板，你本地写的场景不会被打包出去。
+
 ## 安装
 
 ```bash

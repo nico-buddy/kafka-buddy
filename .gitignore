@@ -11,3 +11,7 @@ logs/
 .workbuddy-ai/
 .codebuddy/
 .DS_Store
+
+# 本地验证归档（不提交）
+dist-archived-*/
+dist-old-*/

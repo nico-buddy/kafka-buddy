@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  release:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - name: Build CLI bundle
+        run: npm run bundle
+      - name: Verify bundle runs standalone
+        run: |
+          test -x dist/kafkab
+          ./dist/kafkab --version
+
+      - name: Build plugin packages
+        run: node scripts/release.mjs
+
+      - name: Verify plugin bin works
+        run: |
+          test -x dist/plugin/workbuddy/bin/kafkab
+          ./dist/plugin/workbuddy/bin/kafkab --version
+
+      - name: Upload plugin artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: buddy-plugin-packages
+          path: dist/plugin/
+          retention-days: 30
