@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Kafka inspection CLI for humans and AI agents",
   "bin": {
-    "kafkab": "dist/cli.js"
+    "kafkab": "dist/kafkab"
   },
   "main": "dist/main.js",
   "files": [
@@ -15,7 +15,8 @@
     "start": "node dist/cli.js",
     "test": "jest --runInBand",
     "typecheck": "tsc --noEmit -p tsconfig.test.json",
-    "bundle": "node scripts/bundle.mjs"
+    "bundle": "node scripts/bundle.mjs",
+    "prepack": "npm run bundle"
   },
   "engines": {
     "node": ">=20.12"
