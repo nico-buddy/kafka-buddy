@@ -125,7 +125,8 @@ export function resolveConfigPath(options: Omit<LoadConfigOptions, "requireExpli
   const cwd = options.cwd ?? process.cwd();
   const homeDir = options.homeDir ?? os.homedir();
   const platform = options.platform ?? process.platform;
-  const toolDir = path.resolve(__dirname, "..", "..");
+  // 打包后 __dirname = <pkg>/dist，tsc 下 = <repo>/dist；上一级才是包/仓库根。
+  const toolDir = path.resolve(__dirname, "..");
 
   if (options.configPath) {
     const resolved = path.resolve(cwd, options.configPath);
